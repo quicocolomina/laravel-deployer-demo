@@ -20,7 +20,8 @@ host('54.236.155.9')
 after('deploy:failed', 'deploy:unlock');
 before('deploy:symlink', 'artisan:migrate');
 
-// SOLO PRIMER DEPLOY (se borra después): aún no hay .env ni base de datos configurada
-task('artisan:migrate', function () {
-    writeln('Skipping artisan:migrate');
+// Reinicia PHP-FPM para que OPcache cargue el código nuevo
+task('reload:php-fpm', function () {
+    run('sudo /etc/init.d/php8.3-fpm restart');
 });
+after('deploy', 'reload:php-fpm');
