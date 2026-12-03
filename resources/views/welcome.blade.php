@@ -219,5 +219,5 @@
         @if (Route::has('login'))
             <div class="h-14.5 hidden lg:block"></div>
         @endif
-<footer style="text-align:center;padding:20px;font-family:sans-serif">Francesc Colomina Soler</footer>    </body>
+<footer style="text-align:center;padding:20px;font-family:sans-serif">Prueba de despliegue 2</footer>    </body>
 </html>
